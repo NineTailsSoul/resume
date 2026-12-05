@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08090a">
+<title>Our potential</title>
+<script>document.documentElement.classList.add("js")</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#08090a;--panel:#0e0f11;--panel2:#141517;--line:#23252a;--line2:#2e3036;--text:#f7f8f8;--muted:#8a8f98;--soft:#d0d6e0;--accent:#5e6ad2;--accent2:#828fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent2);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-weight:600}
+
+/* top */
+.bar{position:fixed;top:0;left:0;right:0;height:2px;z-index:40;background:linear-gradient(90deg,var(--accent),#b4a9ff);box-shadow:0 0 12px var(--accent);transform:scaleX(0);transform-origin:left}
+header{position:sticky;top:0;z-index:30;background:rgba(8,9,10,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;height:56px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600}
+.logo i{width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,var(--accent),#b4a9ff);box-shadow:0 0 18px rgba(130,143,255,.6)}
+.links{display:flex;gap:4px;align-items:center}
+.links a{color:var(--muted);padding:6px 12px;border-radius:8px;font-size:14px;transition:.15s}
+.links a:hover,.links a.on{color:var(--text);background:var(--panel2)}
+.links .gh{border:1px solid var(--line2);color:var(--text);margin-left:6px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:10px;font-weight:500;font-size:14px;border:1px solid var(--line2);background:var(--panel2);color:var(--text);cursor:pointer;font-family:inherit;transition:.15s}
+.btn:hover{border-color:#4a4d56;background:#1a1b1e}
+.btn.primary{background:var(--accent);border-color:#7280e6;box-shadow:0 0 0 1px rgba(255,255,255,.08) inset,0 8px 30px -6px rgba(94,106,210,.8)}
+.btn.primary:hover{background:#6f7be0}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.badge{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line2);background:rgba(20,21,23,.8);color:var(--soft);padding:5px 14px 5px 10px;border-radius:99px;font-size:13px}
+.badge b{width:7px;height:7px;border-radius:50%;background:#4cb782;box-shadow:0 0 10px currentColor}
+
+/* hero */
+.hero{position:relative;padding:92px 0 40px;text-align:center;overflow:hidden}
+.hero::before{content:"";position:absolute;left:50%;top:calc(-300px + var(--sy,0)*.35px);width:1300px;height:720px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(94,106,210,.46) 0%,rgba(94,106,210,.34) 18%,rgba(94,106,210,.21) 38%,rgba(94,106,210,.1) 58%,rgba(94,106,210,.04) 78%,rgba(94,106,210,0) 100%);filter:blur(28px);pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.4;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse 60% 50% at 50% 0,#000,transparent);mask-image:radial-gradient(ellipse 60% 50% at 50% 0,#000,transparent)}
+.hero .wrap{position:relative;z-index:1}
+.txt{opacity:calc(1 - var(--sy,0)/700);translate:0 calc(var(--sy,0)*.12px)}
+h1{font-size:clamp(40px,7.4vw,76px);line-height:1.03;letter-spacing:-.04em;margin:26px auto 20px;max-width:800px;background:linear-gradient(180deg,#fff 35%,#8b919c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.sub{color:var(--muted);font-size:18px;max-width:540px;margin:0 auto 32px}
+.hero .btns{justify-content:center}
+.stagewrap{perspective:1400px;margin-top:64px;position:relative}
+.stagewrap::before{content:"";position:absolute;left:10%;right:10%;top:8%;bottom:-8%;background:radial-gradient(closest-side,rgba(94,106,210,.6),transparent);filter:blur(70px);opacity:.6}
+.win{position:relative;max-width:920px;margin:0 auto;text-align:left;border:1px solid var(--line2);border-radius:14px;background:linear-gradient(180deg,#131417,#0b0c0d);box-shadow:0 0 0 1px rgba(255,255,255,.03),0 50px 120px -30px rgba(94,106,210,.55);overflow:hidden;transform:rotateX(var(--rx,16deg));transform-origin:50% 0}
+.wbar{display:flex;gap:7px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
+.wbar i{width:10px;height:10px;border-radius:50%;background:#2a2c31}
+.wbar span{margin-left:12px;color:var(--muted);font-size:12px}
+.wbody{display:grid;grid-template-columns:190px 1fr}
+.side{border-right:1px solid var(--line);padding:14px;font-size:13px;color:var(--muted)}
+.side div{padding:6px 10px;border-radius:7px}.side .a{background:var(--panel2);color:var(--text)}
+.rows a{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);font-size:14px;transition:background .15s}
+.rows a:last-child{border-bottom:0}.rows a:hover{background:#17181c}
+.rows b{width:9px;height:9px;border-radius:50%;flex:none;background:currentColor;box-shadow:0 0 12px currentColor}
+.rows span{color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rows em{font-style:normal;color:var(--muted);margin-left:auto;font-size:12px;white-space:nowrap;border:1px solid var(--line2);border-radius:99px;padding:1px 10px}
+
+/* marquee */
+.marq{border-block:1px solid var(--line);overflow:hidden;padding:18px 0;margin-top:56px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)}
+.track{display:flex;width:max-content;animation:slide 34s linear infinite}
+.track span{color:var(--muted);font-weight:500;white-space:nowrap;padding-right:56px}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* sections */
+section{padding:60px 0}
+.head{margin-bottom:28px}
+h2{font-size:30px;letter-spacing:-.025em;margin:0}
+.head p{margin:6px 0 0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+.card{position:relative;display:flex;flex-direction:column;overflow:hidden;border:1px solid transparent;border-radius:14px;cursor:pointer;transition:transform .25s;
+background:linear-gradient(var(--panel),var(--panel)) padding-box,radial-gradient(260px circle at var(--mx,-999px) var(--my,-999px),rgba(130,143,255,.95),var(--line) 70%) border-box}
+.card:hover{transform:translateY(-4px);box-shadow:0 20px 60px -24px rgba(94,106,210,.6)}
+.card::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%),rgba(130,143,255,.13),transparent 70%)}
+.card:hover::before{opacity:1}
+.thumb{height:200px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;border-bottom:1px solid var(--line)}
+.thumb .ph{transform:translateY(36px);transition:transform .3s}
+.card:hover .thumb .ph{transform:translateY(20px)}
+.tphoto{width:100%;height:100%;object-fit:cover;object-position:top}
+.body{padding:18px 18px 20px}
+.body h3{margin:0 0 6px;font-size:17px}.body p{margin:0 0 14px;color:var(--muted);font-size:14px}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:12px;color:var(--soft);background:var(--panel2);border:1px solid var(--line);padding:2px 9px;border-radius:6px}
+.ph{width:112px;height:230px;border-radius:18px;border:5px solid #1c1d20;background:var(--c1);position:relative;overflow:hidden;flex:none;box-shadow:0 0 0 1px #2c2e33}
+.ph::before{content:"";position:absolute;top:6px;left:50%;width:34px;height:5px;margin-left:-17px;border-radius:9px;background:#000;opacity:.6;z-index:2}
+.ph s{position:absolute;left:10px;right:10px;border-radius:6px;background:rgba(255,255,255,.16)}
+.ph s:nth-child(1){top:26px;height:14px;width:55%;right:auto}.ph s:nth-child(2){top:50px;height:70px}
+.ph s:nth-child(3){top:130px;height:22px}.ph s:nth-child(4){top:160px;height:22px;right:34px}
+.ph em{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:11px;color:rgba(255,255,255,.65);z-index:1;padding-top:210px}
+
+/* full-stack strip */
+.fs{text-align:center}
+.fs h2{font-size:clamp(28px,4.4vw,42px);letter-spacing:-.03em;margin:0 0 12px}
+.fs p.s{color:var(--muted);max-width:580px;margin:0 auto 36px;font-size:17px}
+.flow{display:flex;align-items:stretch;justify-content:center;flex-wrap:wrap}
+.node{width:220px;padding:22px 18px;border:1px solid var(--line2);border-radius:14px;background:linear-gradient(180deg,#131417,#0c0d0e);box-shadow:0 0 50px -18px rgba(130,143,255,.55)}
+.node b{display:block;font-size:16px;margin-bottom:4px}.node span{color:var(--muted);font-size:13px}
+.link{width:72px;align-self:center;height:2px;position:relative;overflow:hidden;border-radius:2px;background:linear-gradient(90deg,var(--line2),var(--accent2),var(--line2))}
+.link::after{content:"";position:absolute;top:0;left:-30%;width:30%;height:100%;background:#fff;filter:blur(2px);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{to{left:100%}}
+@keyframes pulsev{to{top:100%}}
+@media(max-width:760px){.flow{flex-direction:column;align-items:center}.link{width:2px;height:34px;background:linear-gradient(180deg,var(--line2),var(--accent2),var(--line2))}.link::after{left:0;top:-30%;width:100%;height:30%;animation-name:pulsev}}
+
+/* team + cta */
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.person{display:flex;gap:16px;align-items:center;padding:20px;border:1px solid var(--line);border-radius:14px;background:var(--panel);transition:.25s}
+.person:hover{border-color:#3d4049;box-shadow:0 0 50px -14px rgba(130,143,255,.55);transform:translateY(-2px)}
+.av{position:relative;width:56px;height:56px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:600;font-size:20px;background:linear-gradient(135deg,var(--accent),#b4a9ff);overflow:hidden;box-shadow:0 0 20px rgba(130,143,255,.4)}
+.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.person h3{margin:0;font-size:16px}.person p{margin:2px 0 0;color:var(--muted);font-size:13px}
+.cta{position:relative;text-align:center;border:1px solid var(--line);border-radius:20px;padding:60px 24px;background:radial-gradient(60% 120% at 50% 130%,rgba(94,106,210,.45),transparent),var(--panel);overflow:hidden}
+.cta h2{margin-bottom:10px}.cta p{color:var(--muted);margin:0 0 24px}.cta .btns{justify-content:center}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:13px;margin-top:40px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a:hover{color:var(--text)}
+
+/* project page */
+.back{display:inline-flex;gap:6px;color:var(--muted);font-size:14px;padding:6px 10px;margin:28px 0 0 -10px;border-radius:8px}
+.back:hover{color:var(--text);background:var(--panel2)}
+.phero{position:relative;padding:20px 0 36px}
+.phero::before{content:"";position:absolute;left:50%;top:-160px;width:1000px;height:520px;transform:translateX(-50%);background:radial-gradient(closest-side,var(--g),transparent);opacity:.5;filter:blur(36px);-webkit-mask-image:radial-gradient(closest-side,#000 25%,transparent);mask-image:radial-gradient(closest-side,#000 25%,transparent);pointer-events:none}
+.phero>*{position:relative}
+h1.pt{font-size:clamp(36px,6.4vw,64px);margin:18px 0 14px;max-width:820px}
+.lead2{color:var(--muted);font-size:18px;max-width:640px;margin:0 0 26px}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:36px}
+.meta div{background:var(--panel);padding:16px 18px;color:var(--soft)}
+.meta small{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}
+.shots{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 24px 30px;margin:0 -24px}
+.si{scroll-snap-align:center;flex:none;text-align:center;color:var(--muted);font-size:13px}
+.si .ph{zoom:1.8;margin:0 auto 12px}
+.si img{height:420px;width:auto;border-radius:22px;border:1px solid var(--line2);display:block;margin:0 auto 12px}
+.bento{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.bento div{padding:22px;border:1px solid var(--line);border-radius:14px;background:var(--panel);transition:.25s}
+.bento div:hover{border-color:#3d4049;box-shadow:0 0 40px -16px rgba(130,143,255,.5)}
+.bento h3{margin:0 0 6px;font-size:16px}.bento p{margin:0;color:var(--muted);font-size:14px}
+.txtp p{color:var(--soft);max-width:680px;margin:0 0 14px}
+.next{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:26px 28px;border:1px solid var(--line);border-radius:14px;background:var(--panel);transition:.25s}
+.next:hover{border-color:#3d4049;box-shadow:0 0 50px -14px rgba(130,143,255,.5)}
+.next small{color:var(--muted);display:block}.next b{font-size:20px;letter-spacing:-.02em}
+
+/* reveal */
+.js .rv{opacity:0}
+.js .rv.in{opacity:1;animation:rise .9s cubic-bezier(.2,.7,.2,1) var(--d,0s) both}
+@keyframes rise{from{opacity:0;translate:0 28px;filter:blur(8px)}to{opacity:1;translate:0 0;filter:blur(0)}}
+@media(max-width:760px){.wbody{grid-template-columns:1fr}.side{display:none}.rows span{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== mobile first polish + extras ===== */
+html{-webkit-text-size-adjust:100%}
+a,button,label{-webkit-tap-highlight-color:transparent}
+.logo{font-size:16px;letter-spacing:-.015em}
+.headrow{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.si{position:relative}
+.rm{position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:50%;border:1px solid var(--line2);background:rgba(8,9,10,.8);color:var(--text);cursor:pointer;backdrop-filter:blur(6px)}
+.add{cursor:pointer}
+.add .plus{width:150px;height:414px;border:1.5px dashed var(--line2);border-radius:24px;display:grid;place-items:center;font-size:44px;font-weight:300;color:var(--accent2);margin:0 auto 12px;transition:.2s}
+.add:hover .plus{border-color:var(--accent2);background:var(--panel)}
+.note{color:var(--muted);font-size:12px;margin:-8px 0 0}
+@media(hover:none){.card:hover{transform:none;box-shadow:none}.card:hover .thumb .ph{transform:translateY(36px)}.card:hover::before{opacity:0}}
+@media(max-width:760px){
+  .wrap{padding:0 18px}
+  nav{height:52px}
+  .links{gap:0}.links a{padding:8px 9px;font-size:13px}.links .gh,.links .hide-m{display:none}
+  .hero{padding:48px 0 20px}
+  .hero::before{width:900px;height:520px;top:-230px;filter:none}
+  h1{margin:22px auto 16px}
+  .hero p.sub{font-size:16px;margin-bottom:24px}
+  .hero .btns{flex-direction:column;align-items:stretch}
+  .btn{padding:13px 18px;justify-content:center}
+  .stagewrap{margin-top:36px}.stagewrap::before{display:none}
+  .win{transform:none;border-radius:12px}
+  .rows a{padding:12px 14px}
+  .marq{margin-top:32px;padding:14px 0}
+  section{padding:38px 0}
+  h2{font-size:25px}
+  .fs p.s{font-size:15px;margin-bottom:26px}
+  .node{width:100%;max-width:300px}
+  .grid{grid-template-columns:1fr;gap:14px}
+  .thumb{height:180px}
+  .cta{padding:40px 18px}
+  .person{padding:16px}
+  footer .wrap{flex-direction:column}
+  .back{margin-top:16px}
+  h1.pt{font-size:36px}.lead2{font-size:16px}
+  .phero::before{filter:none}
+  .shots{padding:12px 18px 26px;margin:0 -18px;gap:16px}
+  .si .ph{zoom:1.5}.si img{height:380px}.add .plus{height:345px;width:130px}
+  .headrow .btn{width:100%}
+  .next{padding:20px}.next b{font-size:18px}
+  @keyframes rise{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
+}
+</style>
+</head>
+<body>
+<div class="bar" id="bar"></div>
+<header><div class="wrap"><nav>
+  <a class="logo" href="#">Our potential</a>
+  <div class="links"><a href="#projects">Projects</a><a href="#security">Security</a><a href="#team">Team</a><a class="hide-m" href="#contact">Contact</a>
+  <a class="gh" href="https://github.com/NineTailsSoul" target="_blank" rel="noopener">GitHub</a></div>
+</nav></div></header>
+
+<div id="home">
+  <div class="hero">
+    <div class="wrap txt">
+      <span class="badge rv"><b style="color:#4cb782"></b>Built by Aryan &amp; Tarun</span>
+      <h1 class="rv" style="--d:.1s">Apps we design, build and ship.</h1>
+      <p class="sub rv" style="--d:.2s">Open any project to see screenshots, how it works, the team, and the code on GitHub.</p>
+      <div class="btns rv" style="--d:.3s"><a class="btn primary" href="#projects">View projects</a><a class="btn" href="#team">Meet the team</a></div>
+    </div>
+    <div class="wrap"><div class="stagewrap rv" style="--d:.4s"><div class="win">
+      <div class="wbar"><i></i><i></i><i></i><span>projects / all</span></div>
+      <div class="wbody"><div class="side"><div class="a">All projects</div><div>Mobile apps</div><div>IoT</div><div>Team</div></div><div class="rows" id="rows"></div></div>
+    </div></div></div>
+  </div>
+  <div class="marq" aria-hidden="true"><div class="track" id="track"></div></div>
+
+  <section class="fs"><div class="wrap">
+    <h2 class="rv">High-quality work, built full-stack.</h2>
+    <p class="s rv" style="--d:.1s">Every project we build has a frontend, a backend and a database, all connected to each other.</p>
+    <div class="flow rv" style="--d:.2s">
+      <div class="node"><b>Frontend</b><span>The app or website you see and use</span></div><i class="link"></i>
+      <div class="node"><b>Backend</b><span>The server that runs the logic</span></div><i class="link"></i>
+      <div class="node"><b>Database</b><span>Where the data is stored</span></div>
+    </div>
+  </div></section>
+
+  <section id="projects"><div class="wrap">
+    <div class="head rv"><h2>Projects</h2><p>Click any project to open its page.</p></div>
+    <div class="grid" id="grid"></div>
+  </div></section>
+
+  <section id="security"><div class="wrap">
+    <div class="head rv"><h2>Reverse engineering &amp; cyber security</h2><p>Projects built with reverse engineering and security work.</p></div>
+    <div class="grid" id="re-grid"></div>
+  </div></section>
+
+  <section id="team"><div class="wrap">
+    <div class="head rv"><h2>The team</h2><p>All project code is on Aryan's main GitHub.</p></div>
+    <div class="team" id="team-list"></div>
+  </div></section>
+
+  <section><div class="wrap"><div class="cta rv">
+    <h2>See the code behind every app</h2><p>Every project is open on GitHub.</p>
+    <div class="btns"><a class="btn primary" href="https://github.com/NineTailsSoul" target="_blank" rel="noopener">Open GitHub</a></div>
+  </div></div></section>
+</div>
+
+<div id="project" hidden></div>
+
+<footer id="contact"><div class="wrap">
+  <span>© 2026 Our potential</span>
+  <span><a href="https://github.com/NineTailsSoul" target="_blank" rel="noopener">github.com/NineTailsSoul</a> · <a href="https://github.com/Tarunbuilds0151" target="_blank" rel="noopener">github.com/Tarunbuilds0151</a></span>
+</div></footer>
+
+<script>
+/* ================= EDIT ONLY THIS PART ================= */
+const TEAM = {
+  aryan: { name: "Aryan", handle: "NineTailsSoul",    role: "Main GitHub · all project code" },
+  tarun: { name: "Tarun", handle: "Tarunbuilds0151", role: "Contributor" }
+};
+/* screens: { src: "img/file.png", caption: "..." }  — empty src = placeholder phone */
+const PROJECTS = [
+  { id: "kuro-special-edition", group: "re", name: "Kuro: Special Edition", category: "Mobile app", status: "In progress",
+    short: "Personal edition of Kuro that runs its own backend inside the app.",
+    lead: "The owner edition of the Kuro app. The backend is built inside the app, so it does not call the Render server.",
+    about: ["Kuro: Special Edition is a personal version of the Kuro app. Its backend runs on the phone itself, so the app does not need to wait for an outside server."],
+    features: [{t:"Built-in backend",d:"The backend code runs inside the app on the device."},
+               {t:"No Render calls",d:"The app does not depend on the Render server."}],
+    stack: ["React Native","Expo"], /* CHECK: confirm stack */ team: ["aryan"],
+    github: "https://github.com/NineTailsSoul/kuro-special-edition", demo: "", colors: ["#2a2d6e","#6a5cff"],
+    screens: [{src:"img/kuro-1.jpg",caption:"Screen 1"},{src:"img/kuro-2.jpg",caption:"Screen 2"},{src:"img/kuro-3.jpg",caption:"Screen 3"}] },
+
+  { id: "kuro-website", name: "Kuro Website", category: "Website", status: "Project",
+    short: "Website for the Kuro app.",
+    lead: "The website of the Kuro app.",
+    about: [], features: [], stack: [], team: ["aryan"],
+    github: "https://github.com/NineTailsSoul/kuro-website", demo: "", colors: ["#13314f","#4cc3ff"],
+    screens: [{src:"img/black-1.jpg",caption:"Screen 1"},{src:"img/black-2.jpg",caption:"Screen 2"}] },
+
+  { id: "svms-app", name: "SVMS App (Intelli Drive)", category: "App + IoT", status: "In progress",
+    short: "Smart Vehicle Monitoring System app with live alerts.",
+    lead: "The mobile app of SVMS (Smart Vehicle Monitoring System). It shows data from the vehicle and warns the driver with alerts.",
+    about: ["SVMS is a prototype built with Expo and React Native, using Firebase Realtime Database to share data between the vehicle device and the app.",
+            "The vehicle side runs on an ESP board with its own firmware."], /* CHECK: confirm */
+    features: [{t:"Live data",d:"Reads vehicle data from Firebase Realtime Database."},
+               {t:"Global alert popup",d:"An alert window that can appear on any screen."},
+               {t:"4 screens",d:"Simple app with four main screens."}],
+    stack: ["Expo","React Native","TypeScript","Firebase"], team: ["aryan","tarun"],
+    github: "https://github.com/NineTailsSoul/svms-app", demo: "", colors: ["#0f4c4a","#2fd1b0"],
+    screens: [{src:"img/svms-1.jpg",caption:"Screen 1"},{src:"img/svms-2.jpg",caption:"Screen 2"}] },
+
+  { id: "voidanime-backend", group: "re", name: "VoidAnime Backend", category: "Backend + Database", status: "Project",
+    short: "Full backend and database project for VoidAnime and Kuro.",
+    lead: "A full backend and database project. It is the server side of the Kuro app and runs on Render.",
+    about: ["VoidAnime Backend is a complete backend project with its own database. The Kuro app asks this server for its data."], /* CHECK: confirm */
+    features: [{t:"Backend server",d:"Handles the requests that come from the apps."},
+               {t:"Database",d:"Stores the project data."}],
+    stack: ["Python","Render"], team: ["aryan"],
+    github: "https://github.com/NineTailsSoul/voidanime-backend", demo: "", colors: ["#3a1f5e","#b074ff"],
+    screens: [{src:"",caption:"Screen 1"}] },
+
+  { id: "voidanime-frontend", group: "re", name: "VoidAnime Frontend", category: "Web project", status: "Project",
+    short: "Web project: the VoidAnime website.",
+    lead: "The frontend website of VoidAnime. A web project by Aryan and Tarun.",
+    about: [], features: [], stack: [], team: ["aryan","tarun"],
+    github: "https://github.com/NineTailsSoul/voidanime-frontend", demo: "", colors: ["#1f2f5e","#6f8bff"],
+    screens: [{src:"img/void-1.jpg",caption:"Screen 1"},{src:"img/void-2.jpg",caption:"Screen 2"},{src:"img/void-3.jpg",caption:"Screen 3"}] },
+
+  { id: "everline-v1", name: "Everline", category: "Web project", status: "Project",
+    short: "Web project, version 1.",
+    lead: "Everline is a web project. This is version 1.",
+    about: [], features: [], stack: [], team: ["aryan"],
+    github: "https://github.com/NineTailsSoul/everline-v1", demo: "", colors: ["#1f4a3a","#5be3a8"],
+    screens: [{src:"img/ev-1.jpg",caption:"Screen 1"},{src:"img/ev-2.jpg",caption:"Screen 2"},{src:"img/ev-3.jpg",caption:"Screen 3"},{src:"img/ev-4.jpg",caption:"Screen 4"}] },
+
+  { id: "neeev-website", name: "NEEEV Website", category: "Web project", status: "Project",
+    short: "Web project: the NEEEV website.",
+    lead: "The NEEEV website. A web project by Aryan.",
+    about: [], features: [], stack: [], team: ["aryan"],
+    github: "https://github.com/NineTailsSoul/NEEEV-website", demo: "", colors: ["#4a3a12","#ffc65c"],
+    screens: [{src:"img/neev-1.jpg",caption:"Screen 1"},{src:"img/neev-2.jpg",caption:"Screen 2"},{src:"img/neev-3.jpg",caption:"Screen 3"}] },
+
+  { id: "spectra-vault", name: "Spectra Vault", category: "Web project", status: "Project",
+    short: "Web project by Aryan and Tarun.",
+    lead: "Spectra Vault is a web project by Aryan and Tarun.",
+    about: [], features: [], stack: [], team: ["aryan","tarun"],
+    github: "https://github.com/NineTailsSoul/spectra_vault", demo: "", colors: ["#4a1f3d","#ff6fb1"],
+    screens: [{src:"img/spectra-1.jpg",caption:"Screen 1"},{src:"img/spectra-2.jpg",caption:"Screen 2"}] },
+
+  { id: "cardboardxr", name: "CardboardXR", category: "Mobile VR · Unity", status: "Forked",
+    short: "Phone VR app with head tracking, passthrough and hand tracking.",
+    lead: "A Unity app that turns a phone and a Cardboard-style viewer into a VR headset. This is my fork of the open-source project by brenpoly.",
+    about: ["The app shows split-screen stereo with lens distortion. It adds things classic Cardboard never had: 6DoF head tracking from ARCore or ARKit, a camera passthrough view, detected surfaces with objects anchored on them, and hand tracking from the phone's rear camera.",
+            "This is a fork. The original project and its code are by brenpoly. I tried the app on my own phone (Samsung A50s)."],
+    features: [{t:"6DoF head tracking",d:"Head movement tracking using ARCore on Android and ARKit on iPhone."},
+               {t:"Passthrough view",d:"Shows the phone camera view so you can see your room inside VR."},
+               {t:"Hand tracking",d:"Pinch, grab and a pointing ray, using only the phone's rear camera."},
+               {t:"Built-in demos",d:"Air Paint, Orb Rush, Portal and a 360 video player."}],
+    stack: ["Unity","ARCore","ARKit"], team: ["aryan"],
+    credit: {name: "brenpoly", url: "https://github.com/brenpoly/CardboardXR"},
+    github: "https://github.com/NineTailsSoul/CardboardXR", demo: "", colors: ["#1b2a4e","#4c8dff"],
+    screens: [{src:"img/ar-1.jpg",caption:"Screen 1"},{src:"img/ar-2.jpg",caption:"Screen 2"}] }
+];
+/* ======================================================== */
+
+const $ = s => document.querySelector(s);
+const esc = t => String(t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const gh = h => "https://github.com/" + h;
+const stColor = s => ({Shipped:"#4cb782","In progress":"#f2c94c",Forked:"#828fff"})[s] || "#8a8f98";
+const grad = p => `linear-gradient(160deg,${p.colors[0]},${p.colors[1]})`;
+const phone = (p, l) => `<div class="ph" style="--c1:${grad(p)}"><s></s><s></s><s></s><s></s><em>${esc(l||"")}</em></div>`;
+const shot = (p, s) => s.src ? `<img src="${esc(s.src)}" alt="${esc(p.name)}: ${esc(s.caption)}">` : phone(p, s.caption);
+const tags = a => a.map(t => `<span class="tag">${esc(t)}</span>`).join("");
+const person = (m, i = 0) => `<a class="person rv" style="--d:${i*.1}s" href="${gh(m.handle)}" target="_blank" rel="noopener">
+  <span class="av">${esc(m.name[0])}<img src="${gh(m.handle)}.png?size=112" alt="" onerror="this.remove()"></span>
+  <div><h3>${esc(m.name)}</h3><p>@${esc(m.handle)} · ${esc(m.role)}</p></div></a>`;
+
+/* screenshots added with the + button (saved on this device only) */
+const mem = {};
+const getAdded = id => mem[id] || (mem[id] = (() => { try { return JSON.parse(localStorage.getItem("shots:" + id)) || []; } catch(e) { return []; } })());
+const saveAdded = (id, a) => { mem[id] = a; try { localStorage.setItem("shots:" + id, JSON.stringify(a)); } catch(e) {} };
+const cover = p => (p.screens.find(s => s.src) || getAdded(p.id)[0] || {}).src || "";
+const card = (p, i) => `<a class="card rv" href="#${p.id}" style="--d:${i*.1}s">
+    <div class="thumb" style="background:radial-gradient(120% 90% at 50% 100%,${p.colors[1]}44,transparent 70%),#0c0d0e">
+      ${phone(p,"")}</div>
+    <div class="body"><h3>${esc(p.name)}</h3><p>${esc(p.short)}</p><div class="tags">${tags([p.category, ...(p.group === "re" ? ["Security"] : []), ...p.stack])}</div></div></a>`;
+function shotsHTML(p){
+  const stat = p.screens.filter(s => s.src), add = getAdded(p.id);
+  const list = (stat.length || add.length) ? [...stat, ...add.map((s, i) => ({...s, i, mine: true}))] : p.screens;
+  return list.map(s => `<div class="si">${shot(p, s)}${s.mine ? `<button class="rm" data-i="${s.i}" aria-label="Remove screenshot">✕</button>` : ""}<div>${esc(s.caption)}</div></div>`).join("")
+    + `<label class="si add"><div class="plus">+</div><div>Add screenshot</div><input class="addinput" type="file" accept="image/*" multiple hidden></label>`;
+}
+
+function renderHome(){
+  $("#rows").innerHTML = PROJECTS.map(p => `<a href="#${p.id}"><b style="color:${stColor(p.status)}"></b>${esc(p.name)}<span>${esc(p.short)}</span><em>${esc(p.status)}</em></a>`).join("");
+  $("#grid").innerHTML = PROJECTS.map(card).join("");
+  $("#re-grid").innerHTML = PROJECTS.filter(p => p.group === "re").map(card).join("");
+  $("#team-list").innerHTML = Object.values(TEAM).map(person).join("");
+  const sk = [...new Set(PROJECTS.flatMap(p => p.stack))];
+  $("#track").innerHTML = [...sk, ...sk, ...sk, ...sk].map(s => `<span>${esc(s)}</span>`).join("");
+}
+
+function renderProject(p){
+  const nx = PROJECTS[(PROJECTS.indexOf(p) + 1) % PROJECTS.length];
+  $("#project").innerHTML = `<div class="wrap">
+  <a class="back" href="#${p.group === "re" ? "security" : "projects"}">← Back</a>
+  <div class="phero" style="--g:${p.colors[1]}99">
+    <span class="badge rv"><b style="color:${stColor(p.status)}"></b>${esc(p.status)} · ${esc(p.category)}</span>
+    <h1 class="pt rv" style="--d:.08s">${esc(p.name)}</h1>
+    <p class="lead2 rv" style="--d:.16s">${esc(p.lead)}</p>
+    <div class="btns rv" style="--d:.24s"><a class="btn primary" href="${esc(p.github)}" target="_blank" rel="noopener">View on GitHub</a>${p.demo ? `<a class="btn" href="${esc(p.demo)}" target="_blank" rel="noopener">Open live demo</a>` : ""}</div>
+    <div class="meta rv" style="--d:.32s"><div><small>Built with</small>${esc(p.stack.join(", ") || "—")}</div><div><small>Team</small>${esc(p.team.map(k => TEAM[k].name).join(", "))}</div><div><small>Status</small>${esc(p.status)}</div>${p.credit ? `<div><small>Original author</small><a href="${esc(p.credit.url)}" target="_blank" rel="noopener" style="text-decoration:underline">${esc(p.credit.name)}</a></div>` : ""}</div>
+  </div>
+  <section style="padding-top:20px"><div class="head headrow rv"><div><h2>Screenshots</h2><p>Swipe sideways to see every screen.</p></div>
+    <label class="btn">+ Add screenshot<input class="addinput" type="file" accept="image/*" multiple hidden></label></div>
+    <div class="shots rv">${shotsHTML(p)}</div>
+    <p class="note">Screenshots added with + are saved only on this device.</p></section>
+  <section><div class="head rv"><h2>What it does</h2></div>
+    <div class="bento">${p.features.map((f,i) => `<div class="rv" style="--d:${i*.08}s"><h3>${esc(f.t)}</h3><p>${esc(f.d)}</p></div>`).join("")}</div></section>
+  <section><div class="head rv"><h2>About this project</h2></div>
+    <div class="txtp rv">${p.about.map(t => `<p>${esc(t)}</p>`).join("")}</div></section>
+  <section><div class="head rv"><h2>Built by</h2></div>
+    <div class="team">${p.team.map((k,i) => person(TEAM[k], i)).join("")}</div></section>
+  <a class="next rv" href="#${nx.id}"><div><small>Next project</small><b>${esc(nx.name)}</b></div><span>→</span></a>
+  </div>`;
+  document.querySelectorAll("#project .bento:empty, #project .txtp:empty").forEach(e => e.closest("section").remove());
+}
+
+/* scroll animations */
+const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => {
+  if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
+}), {threshold:.1, rootMargin:"0px 0px -5% 0px"}) : null;
+const observe = () => document.querySelectorAll(".rv:not(.in)").forEach(el => io ? io.observe(el) : el.classList.add("in"));
+const bar = $("#bar"), root = document.documentElement; let tick = false;
+function onScroll(){
+  const y = scrollY, h = root.scrollHeight - innerHeight;
+  bar.style.transform = `scaleX(${h > 0 ? y/h : 0})`;
+  root.style.setProperty("--sy", Math.min(y, 900));
+  root.style.setProperty("--rx", Math.max(0, 16 - y/14) + "deg");
+  tick = false;
+}
+addEventListener("scroll", () => { if(!tick){ tick = true; requestAnimationFrame(onScroll); } }, {passive:true});
+document.addEventListener("pointermove", e => {
+  const c = e.target.closest && e.target.closest(".card"); if(!c) return;
+  const r = c.getBoundingClientRect();
+  c.style.setProperty("--mx", (e.clientX - r.left) + "px"); c.style.setProperty("--my", (e.clientY - r.top) + "px");
+});
+const links = [...document.querySelectorAll(".links a:not(.gh)")];
+if(io) {
+  const so = new IntersectionObserver(es => es.forEach(e => {
+    if(e.isIntersecting) links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
+  }), {rootMargin:"-45% 0px -50% 0px"});
+  ["projects","security","team","contact"].forEach(id => so.observe(document.getElementById(id)));
+}
+
+function shrink(file){
+  return new Promise(res => {
+    const img = new Image(), u = URL.createObjectURL(file);
+    img.onload = () => {
+      const k = Math.min(1, 1000 / Math.max(img.width, img.height)), c = document.createElement("canvas");
+      c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(u); res(c.toDataURL("image/jpeg", .82));
+    };
+    img.onerror = () => res(null); img.src = u;
+  });
+}
+const curProject = () => PROJECTS.find(x => x.id === location.hash.slice(1));
+function refreshShots(p){ $("#project .shots").innerHTML = shotsHTML(p); renderHome(); observe(); }
+$("#project").addEventListener("change", async e => {
+  if(!e.target.classList.contains("addinput")) return;
+  const p = curProject(); if(!p) return;
+  const add = getAdded(p.id).slice();
+  for(const f of [...e.target.files].slice(0, Math.max(0, 12 - add.length))){
+    const src = await shrink(f); if(src) add.push({src, caption: "My screenshot"});
+  }
+  e.target.value = ""; saveAdded(p.id, add); refreshShots(p);
+});
+$("#project").addEventListener("click", e => {
+  const b = e.target.closest(".rm"), p = curProject(); if(!b || !p) return;
+  const add = getAdded(p.id).slice(); add.splice(+b.dataset.i, 1); saveAdded(p.id, add); refreshShots(p);
+});
+
+let lastY = 0, backNav = false, moved = false;
+document.addEventListener("click", e => {
+  if(e.target.closest(".card")) lastY = scrollY;
+  const b = e.target.closest(".back");
+  if(b && moved){ e.preventDefault(); backNav = true; history.back(); }
+});
+addEventListener("hashchange", () => { moved = true; });
+
+/* pages: #kuro opens the Kuro page, no hash = home */
+function route(){
+  const id = location.hash.slice(1), p = PROJECTS.find(x => x.id === id);
+  if(p){
+    renderProject(p); $("#home").hidden = true; $("#project").hidden = false;
+    document.title = p.name + " · Our potential"; scrollTo({top: 0, behavior: "instant"});
+  } else {
+    const was = $("#home").hidden;
+    $("#project").hidden = true; $("#home").hidden = false; document.title = "Our potential";
+    const el = id && document.getElementById(id);
+    if(was && backNav){ requestAnimationFrame(() => scrollTo({top: lastY, behavior: "instant"})); }
+    else if(el) setTimeout(() => el.scrollIntoView({behavior: was ? "auto" : "smooth"}), 30);
+    else if(was) scrollTo({top: 0, behavior: "instant"});
+    backNav = false;
+  }
+  observe(); onScroll();
+}
+addEventListener("hashchange", route);
+renderHome(); route();
+</script>
+</body>
+</html>
